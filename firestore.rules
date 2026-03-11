@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isValidUrl(value) {
+      return value is string && value.size() > 10 && value.size() < 2048;
+    }
+
+    function validAppCreate(data) {
+      return data.keys().hasAll(['name', 'category', 'version', 'apkUrl', 'iconColor', 'icon', 'isFavorite', 'downloads'])
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 80
+        && data.version is string && data.version.size() > 0 && data.version.size() <= 30
+        && data.category is string && data.category in ['Productivity', 'Tools', 'Games']
+        && data.status is string && data.status in ['installed', 'update_available']
+        && isValidUrl(data.apkUrl)
+        && data.isFavorite is bool
+        && data.downloads is int && data.downloads >= 0;
+    }
+
+    match /apps/{appId} {
+      allow read: if true;
+      allow create: if validAppCreate(request.resource.data);
+      allow update: if request.resource.data.diff(resource.data).changedKeys().hasOnly(['downloads', 'isFavorite'])
+        && request.resource.data.downloads >= resource.data.downloads;
+      allow delete: if false;
+    }
+  }
+}

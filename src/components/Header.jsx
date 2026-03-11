@@ -1,6 +1,6 @@
 import { Bell, Search, Settings } from 'lucide-react';
 
-export default function Header() {
+export default function Header({ query, onQueryChange }) {
   return (
     <header className="sticky top-0 z-20 border-b border-[#1f2937] bg-[#0B0E14]/90 px-4 py-4 backdrop-blur md:px-8">
       <div className="flex items-center gap-4">
@@ -10,6 +10,8 @@ export default function Header() {
             <input
               type="text"
               placeholder="Search apps, tools, or collections..."
+              value={query}
+              onChange={(event) => onQueryChange(event.target.value)}
               className="w-full bg-transparent text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none"
             />
           </div>
@@ -24,10 +26,10 @@ export default function Header() {
 
         <div className="hidden items-center gap-3 rounded-xl border border-white/10 bg-[#121826] px-3 py-1.5 md:flex">
           <div className="text-right">
-            <p className="text-sm font-medium text-slate-100">Alex Rivera</p>
-            <p className="text-xs text-slate-500">Pro Plan</p>
+            <p className="text-sm font-medium text-slate-100">Peter Kibara</p>
+            <p className="text-xs text-slate-500">owner</p>
           </div>
-          <div className="h-8 w-8 rounded-full bg-[url('https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80')] bg-cover bg-center" />
+          <div className="h-8 w-8 rounded-full bg-[url('https://peterkibara.web.app/assets/img/profile/peter.png')] bg-cover bg-center" />
         </div>
       </div>
     </header>
